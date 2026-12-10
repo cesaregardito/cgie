@@ -201,7 +201,9 @@ button:disabled{opacity:.4;cursor:default}
 {
 const COLORS=["#2E5E8C","#C0392B","#2F7D5B","#C77A12","#7B4FA6","#1F8C99"];
 const KEY="sim-cgie-facile-v1";
-const MAX_COOP=6, N_ASS=14;
+const N_ASS=14;
+const MAX_COOP={lon:6,man:6,edi:4};
+const maxCoop=b=>MAX_COOP[b.id]??6;
 const RESULTS=[
   ["lon","Comites Londra",[["MIE",5],["MI",5],["IPC",4],["MF",3],["NF",1]]],
   ["man","Comites Manchester",[["MIE",10],["ACLI",5],["PU",3]]],
@@ -301,8 +303,8 @@ function renderBoxes(){
     if(b.kind==="comites"){
       const cc=document.createElement("div"); cc.className="coopctl";
       cc.innerHTML='<button type="button" data-coopdel="'+b.id+'" aria-label="Togli un cooptato" '+(nCoop?'':'disabled')+'>−</button>'+
-        '<button type="button" data-coopadd="'+b.id+'" aria-label="Aggiungi un cooptato" '+(nCoop>=MAX_COOP?'disabled':'')+'>+</button>'+
-        '<span>cooptati '+nCoop+'/'+MAX_COOP+'</span>';
+        '<button type="button" data-coopadd="'+b.id+'" aria-label="Aggiungi un cooptato" '+(nCoop>=maxCoop(b)?'disabled':'')+'>+</button>'+
+        '<span>cooptati '+nCoop+'/'+maxCoop(b)+'</span>';
       bh.appendChild(cc);
     }
     el.appendChild(bh);
@@ -445,7 +447,7 @@ $("#clearSeats").onclick=()=>{state.boxes.forEach(b=>b.seats.forEach(s=>s.cand=n
 $("#boxes").addEventListener("click",e=>{
   const add=e.target.closest("[data-coopadd]"), del=e.target.closest("[data-coopdel]");
   if(add){const b=state.boxes.find(b=>b.id===add.dataset.coopadd);
-    if(b.seats.filter(s=>s.coop).length<MAX_COOP){b.seats.push({label:"",coop:true,cand:null});render()}}
+    if(b.seats.filter(s=>s.coop).length<maxCoop(b)){b.seats.push({label:"",coop:true,cand:null});render()}}
   if(del){const b=state.boxes.find(b=>b.id===del.dataset.coopdel);
     for(let i=b.seats.length-1;i>=0;i--) if(b.seats[i].coop){b.seats.splice(i,1);break}
     render()}
