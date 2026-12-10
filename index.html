@@ -159,6 +159,25 @@ button:disabled{opacity:.4;cursor:default}
 
   <section>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <h2 style="margin:0">Elettori</h2>
+      <button class="ghost" type="button" id="clearSeats">Svuota caselle</button>
+    </div>
+    <p class="hint">Tocca un seggio per cambiargli colore, cioè il candidato che vota: ogni tocco passa al candidato successivo, e dopo l'ultimo il seggio torna vuoto. Con il tasto destro, o tenendo premuto sul telefono, torni indietro. La sigla è la lista con cui il consigliere è stato eletto. Le caselle tonde sono i cooptati.</p>
+    <div class="cycle" id="cycle"></div>
+    <div class="boxes" id="boxes"></div>
+  </section>
+
+  <section>
+    <h2>Risultato</h2>
+    <div class="res">
+      <div class="scroll"><div id="results"></div></div>
+      <div class="legend"><span>voti propri (prima preferenza)</span><span class="l2">seconde preferenze ricevute</span></div>
+      <div class="note" id="note"></div>
+    </div>
+  </section>
+
+  <section>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
       <h2 style="margin:0">Ticket</h2>
       <div style="display:flex;gap:8px">
         <button class="ghost" type="button" id="resetBtn">Svuota ticket</button>
@@ -175,25 +194,6 @@ button:disabled{opacity:.4;cursor:default}
     <p class="hint">Trascina i candidati nei ticket, oppure toccane uno e poi tocca il ticket. Chi resta qui corre da solo e perde la seconda preferenza dei suoi elettori.</p>
     <div class="zone" id="pool" data-zone="pool" style="margin-bottom:14px"></div>
     <div class="tickets" id="tickets"></div>
-  </section>
-
-  <section>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-      <h2 style="margin:0">Elettori</h2>
-      <button class="ghost" type="button" id="clearSeats">Svuota caselle</button>
-    </div>
-    <p class="hint">Tocca un seggio per cambiargli colore, cioè il candidato che vota: ogni tocco passa al candidato successivo, e dopo l'ultimo il seggio torna vuoto. Con il tasto destro, o tenendo premuto sul telefono, torni indietro. La sigla è la lista con cui il consigliere è stato eletto. Le caselle tonde sono i cooptati.</p>
-    <div class="cycle" id="cycle"></div>
-    <div class="boxes" id="boxes"></div>
-  </section>
-
-  <section>
-    <h2>Risultato</h2>
-    <div class="res">
-      <div class="scroll"><div id="results"></div></div>
-      <div class="legend"><span>voti propri (prima preferenza)</span><span class="l2">seconde preferenze ricevute</span></div>
-      <div class="note" id="note"></div>
-    </div>
   </section>
 </div>
 
