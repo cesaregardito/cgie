@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Simulatore ticket CGIE Regno Unito</title>
+<title>Simulatore CGIE facile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -14,26 +14,19 @@
   --font-num:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --font-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
   box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
+  :root{
     --paper:#141B22; --sheet:#1C252E; --ink:#E4EAEF; --muted:#94A3B0; --line:#33414E;
     --stamp:#E0626A; --elect:#4CC59A; --drop:#24394A;
   }
 }
-:root[data-theme="dark"]{
-  --paper:#141B22; --sheet:#1C252E; --ink:#E4EAEF; --muted:#94A3B0; --line:#33414E;
-  --stamp:#E0626A; --elect:#4CC59A; --drop:#24394A;
-}
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.45}
 .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:3px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
-h1{font-family:var(--font-num);font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1;margin:0;letter-spacing:.01em}
-h1 small{display:block;font-family:var(--font-body);font-weight:400;font-size:16px;color:var(--muted);margin-top:8px;letter-spacing:0}
+h1{font-family:var(--font-num);font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1;margin:0}
+h1 small{display:block;font-family:var(--font-body);font-weight:400;font-size:16px;color:var(--muted);margin-top:8px}
 .totals{display:flex;gap:22px;font-family:var(--font-num)}
 .totals div{text-align:right}
 .totals b{display:block;font-size:30px;line-height:1;font-weight:600}
@@ -41,39 +34,21 @@ h1 small{display:block;font-family:var(--font-body);font-weight:400;font-size:16
 h2{font-family:var(--font-num);font-weight:600;font-size:24px;margin:0 0 10px}
 .hint{color:var(--muted);font-size:14.5px;margin:-4px 0 12px;max-width:70ch}
 section{margin-bottom:30px}
-
-/* form */
-.add{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 input{font:inherit;color:var(--ink);background:var(--sheet);border:1.5px solid var(--line);border-radius:4px;padding:8px 10px;min-width:0}
 input:focus-visible,button:focus-visible,.chip:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
-.add input[name=name]{flex:1 1 180px}
-.add input[name=votes]{flex:0 1 120px}
 button{font:inherit;font-weight:600;cursor:pointer;border-radius:4px;padding:8px 14px;border:1.5px solid var(--ink);background:var(--ink);color:var(--sheet)}
 button.ghost{background:transparent;color:var(--ink)}
-button.danger{background:transparent;color:var(--stamp);border-color:var(--stamp)}
 button:disabled{opacity:.4;cursor:default}
-
-/* pool & chips */
-.zone{background:var(--sheet);border:1.5px dashed var(--line);border-radius:6px;padding:10px;min-height:66px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;transition:background .12s,border-color .12s}
+.zone{background:var(--sheet);border:1.5px dashed var(--line);border-radius:6px;padding:10px;min-height:66px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
 .zone.over{background:var(--drop);border-color:var(--ink)}
 .zone.full{border-style:solid}
 .zone .empty{color:var(--muted);font-size:14.5px;align-self:center;padding:4px 6px}
-.chip{--c:#888;position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;
-  min-width:110px;height:44px;padding:0 12px;border-radius:3px;background:var(--c);color:#fff;
-  cursor:grab;user-select:none;touch-action:none;font-weight:600;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.chip{--c:#888;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:110px;height:44px;padding:0 12px;border-radius:3px;background:var(--c);color:#fff;cursor:grab;user-select:none;touch-action:none;font-weight:600;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
 .chip .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip .v{font-family:var(--font-num);font-size:22px;font-weight:600}
 .chip.sel{outline:3px solid var(--ink);outline-offset:2px}
 .chip.dragging{opacity:.3}
 .ghostchip{position:fixed;pointer-events:none;z-index:50;transform:rotate(-2deg);box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:.95}
-
-.editor{display:none;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:10px;border-left:4px solid var(--c,var(--ink));background:var(--sheet)}
-.editor.on{display:flex}
-.editor input[data-f=name]{flex:1 1 160px}
-.editor input[data-f=votes]{flex:0 1 110px}
-.editor .moveto{font-size:14px;color:var(--muted);width:100%}
-
-/* tickets */
 .tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .ticket{border:2px solid var(--ink);border-radius:6px;background:var(--sheet);overflow:hidden}
 .ticket .th{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1.5px solid var(--line)}
@@ -84,41 +59,51 @@ button:disabled{opacity:.4;cursor:default}
 .slot{height:44px;border:1.5px dashed var(--line);border-radius:3px}
 .ticket .tf{padding:8px 10px;border-top:1.5px solid var(--line);font-size:14px;color:var(--muted);min-height:38px}
 .ticket .tf b{color:var(--ink);font-family:var(--font-num);font-size:17px;font-weight:600}
-
-
-/* scatole elettori: una riga per scatola */
-.boxes{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:6px;background:var(--sheet)}
-.box{display:grid;grid-template-columns:230px minmax(0,1fr);gap:6px 14px;align-items:start;padding:12px 14px;border-bottom:1.5px solid var(--line)}
-.box:last-child{border-bottom:none}
-.box .bh{display:flex;flex-direction:column;gap:2px;min-width:0;grid-row:span 2}
-.box .bh strong{font-family:var(--font-num);font-size:20px;font-weight:600;line-height:1.1}
-.box .bh span{font-family:var(--font-num);font-size:16px;color:var(--muted)}
-.grid{display:flex;flex-wrap:wrap;gap:4px;touch-action:none;user-select:none;min-width:0}
-.seat{flex:0 0 32px;width:32px;height:32px;min-width:0;padding:0;margin:0;border:1.5px dashed var(--line);border-radius:3px;display:flex;align-items:center;justify-content:center;
-  font-family:var(--font-num);font-weight:700;font-size:14px;line-height:1;color:#fff;cursor:pointer;background:transparent;overflow:hidden}
-.seat.f{border:1.5px solid transparent;background:var(--c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
-.box .bs{grid-column:2;font-size:13.5px;color:var(--muted);min-height:18px}
-.box .bs b{color:var(--ink);font-weight:600}
-@media (max-width:640px){
-  .box{grid-template-columns:minmax(0,1fr)}
-  .box .bh{flex-direction:row;justify-content:space-between;align-items:baseline}
-  .box .bs{grid-column:1}
-  .box .bh{grid-row:auto}
-  .seat{flex-basis:28px;width:28px;height:28px;font-size:13px}
-}
-.brush{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:14.5px;color:var(--muted)}
-.brush .sw{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:3px;font-weight:600;color:#fff;background:var(--c)}
-.brush .sw.none{background:transparent;color:var(--muted);border:1.5px dashed var(--line)}
-
-.costrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px;padding:10px 12px;background:var(--sheet);border-left:4px solid var(--ink);font-size:14.5px}
-.costrow label{font-weight:600}
-.costrow input{width:80px}
-.costrow span{color:var(--muted)}
 .ticket .suplabel{padding:6px 10px 0;font-size:13px;font-weight:600;color:var(--muted);border-top:1.5px dashed var(--line)}
 .ticket .zone.sup{flex-direction:row;flex-wrap:wrap;min-height:58px;padding:8px 10px}
 .ticket .zone.sup .chip{width:auto;min-width:0;height:34px;padding:0 10px;font-size:14px}
 .ticket .zone.sup .chip .v{font-size:18px}
-/* results */
+.costrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px;padding:10px 12px;background:var(--sheet);border-left:4px solid var(--ink);font-size:14.5px}
+.costrow label{font-weight:600}
+.costrow input{width:80px}
+.costrow span{color:var(--muted)}
+.subh{font-family:var(--font-num);font-weight:600;font-size:19px;margin:0 0 6px}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.crow{display:flex;align-items:center;gap:10px;background:var(--sheet);border:1.5px solid var(--line);border-left:10px solid var(--c);border-radius:4px;padding:6px 10px}
+.crow input{flex:1;font-size:16px;padding:6px 8px;border-color:transparent;background:transparent;font-weight:600}
+.crow input:hover,.crow input:focus{border-color:var(--line);background:var(--paper)}
+.crow b{font-family:var(--font-num);font-size:24px;font-weight:600;min-width:2ch;text-align:right}
+.cycle{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 12px;font-size:14px;color:var(--muted)}
+.cycle i{display:inline-block;width:18px;height:18px;border-radius:3px;background:var(--c)}
+.cycle i.e{background:transparent;border:1.5px dashed var(--line)}
+.boxes{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:6px;background:var(--sheet)}
+.box{display:grid;grid-template-columns:230px minmax(0,1fr);gap:6px 14px;align-items:start;padding:12px 14px;border-bottom:1.5px solid var(--line)}
+.box:last-child{border-bottom:none}
+.box .bh{display:flex;flex-direction:column;gap:2px;min-width:0;grid-row:span 2}
+.box.ass .bh{grid-row:span 3}
+.box .bh strong{font-family:var(--font-num);font-size:20px;font-weight:600;line-height:1.1}
+.box .bh span{font-family:var(--font-num);font-size:16px;color:var(--muted)}
+.box .bs{grid-column:2;font-size:13.5px;color:var(--muted);min-height:18px}
+.box .bs b{color:var(--ink);font-weight:600}
+.grid{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.seat{flex:0 0 38px;width:38px;height:34px;min-width:0;padding:0;margin:0;border:1.5px dashed var(--line);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:var(--font-num);font-weight:700;font-size:13px;line-height:1;color:var(--muted);cursor:pointer;background:transparent;overflow:hidden;white-space:nowrap;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.seat.f{color:#fff;border:1.5px solid transparent;background:var(--c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+.seat.coop{border-radius:50%;width:34px;flex-basis:34px}
+.coopctl{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13.5px;color:var(--muted)}
+.coopctl button{padding:0;width:28px;height:28px;font-size:18px;line-height:1;background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.names{grid-column:2;font-size:14px}
+.names summary{cursor:pointer;color:var(--ink);font-weight:600}
+.names-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;margin-top:8px}
+.names-grid label{display:flex;align-items:center;gap:6px;color:var(--muted);font-family:var(--font-num);font-size:15px}
+.names-grid input{flex:1;min-width:0;padding:5px 8px;font-size:14px}
+@media (max-width:640px){
+  .box{grid-template-columns:minmax(0,1fr)}
+  .box .bh,.box.ass .bh{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:baseline;grid-row:auto}
+  .coopctl{width:100%;margin-top:4px}
+  .box .bs,.names{grid-column:1}
+  .seat{flex-basis:34px;width:34px;height:30px;font-size:12px}
+  .seat.coop{flex-basis:30px;width:30px}
+}
 .res{background:var(--sheet);border:2px solid var(--ink);border-radius:6px;padding:16px}
 .row{display:grid;grid-template-columns:28px minmax(80px,150px) 1fr 64px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:none}
@@ -126,7 +111,7 @@ button:disabled{opacity:.4;cursor:default}
 .row .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .nm em{display:block;font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
 .row .tot{font-family:var(--font-num);font-size:24px;font-weight:600;text-align:right}
-.bar{height:22px;position:relative;background:transparent}
+.bar{height:22px;position:relative}
 .bar i{position:absolute;top:0;bottom:0;left:0}
 .bar .own{background:var(--c)}
 .bar .rec{background:repeating-linear-gradient(135deg,var(--c) 0 5px,transparent 5px 9px);border:1.5px solid var(--c);border-left:none}
@@ -145,16 +130,13 @@ button:disabled{opacity:.4;cursor:default}
   .row .tot{font-size:20px}
   .totals{gap:14px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.quote{margin:0 0 26px;padding:6px 0 6px 18px;border-left:4px solid var(--stamp);
-  font-style:italic;font-size:clamp(17px,2.4vw,21px);line-height:1.5;color:var(--ink);max-width:60ch}
-.quote cite{display:block;margin-top:6px;font-style:normal;font-size:14px;color:var(--muted)}
+.quote{margin:0 0 26px;padding:6px 0 6px 18px;border-left:4px solid var(--stamp);font-style:italic;font-size:clamp(17px,2.4vw,21px);line-height:1.5;color:var(--ink);max-width:60ch}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Simulatore ticket CGIE<small>Regno Unito: 3 seggi, 54 elettori, due preferenze ciascuno</small></h1>
+    <h1>Simulatore CGIE<small id="sub">Regno Unito: 3 seggi, due preferenze per elettore</small></h1>
     <div class="totals">
       <div><b id="tVoters">0</b><span>elettori assegnati</span></div>
       <div><b id="tPrefs">0</b><span>preferenze valide</span></div>
@@ -164,25 +146,14 @@ button:disabled{opacity:.4;cursor:default}
 
   <!-- CITAZIONE: sostituisci PRIMA RIGA e SECONDA RIGA con il tuo testo -->
   <blockquote class="quote">
-    «alle urla scomposte di politicanti professionisti,<br>
-    a quelle vostre glorie vuote da coglioni...»
+    «PRIMA RIGA<br>
+    SECONDA RIGA»
   </blockquote>
-
 
   <section>
     <h2>Candidati</h2>
-    <p class="hint">Il peso di ogni candidato è il numero di caselle che gli assegni nella sezione Elettori. Trascina i rettangoli nei ticket, oppure toccane uno per selezionarlo. Chi resta qui corre da solo e perde la seconda preferenza dei suoi elettori.</p>
-    <form class="add" id="addForm" autocomplete="off">
-      <input name="name" placeholder="Nome candidato" aria-label="Nome candidato" required maxlength="30">
-      <button type="submit">Aggiungi candidato</button>
-    </form>
-    <div class="zone" id="pool" data-zone="pool"></div>
-    <div class="editor" id="editor">
-      <input data-f="name" aria-label="Nome" maxlength="30">
-      <button class="danger" type="button" id="delBtn">Elimina</button>
-      <button class="ghost" type="button" id="closeEd">Chiudi</button>
-      <div class="moveto">Tocca le caselle per assegnarle a questo candidato, oppure tocca un ticket per spostarlo lì.</div>
-    </div>
+    <p class="hint">Tocca un nome per cambiarlo. Il numero è quanti elettori ha ciascun candidato.</p>
+    <div class="clist" id="clist"></div>
   </section>
 
   <section>
@@ -199,6 +170,9 @@ button:disabled{opacity:.4;cursor:default}
       <input id="cost" type="number" min="0" step="1" inputmode="numeric">
       <span id="costEx"></span>
     </div>
+    <h3 class="subh">Fuori dai ticket</h3>
+    <p class="hint">Trascina i candidati nei ticket, oppure toccane uno e poi tocca il ticket. Chi resta qui corre da solo e perde la seconda preferenza dei suoi elettori.</p>
+    <div class="zone" id="pool" data-zone="pool" style="margin-bottom:14px"></div>
     <div class="tickets" id="tickets"></div>
   </section>
 
@@ -207,7 +181,8 @@ button:disabled{opacity:.4;cursor:default}
       <h2 style="margin:0">Elettori</h2>
       <button class="ghost" type="button" id="clearSeats">Svuota caselle</button>
     </div>
-    <div class="brush" id="brush"></div>
+    <p class="hint">Tocca un seggio per cambiargli colore, cioè il candidato che vota: ogni tocco passa al candidato successivo, e dopo l'ultimo il seggio torna vuoto. Con il tasto destro, o tenendo premuto sul telefono, torni indietro. La sigla è la lista con cui il consigliere è stato eletto. Le caselle tonde sono i cooptati.</p>
+    <div class="cycle" id="cycle"></div>
     <div class="boxes" id="boxes"></div>
   </section>
 
@@ -222,76 +197,64 @@ button:disabled{opacity:.4;cursor:default}
 </div>
 
 <script>
-const COLORS=["#2E5E8C","#B8333B","#2F7D5B","#8A5A1E","#6B4C9A","#1F7F8C","#A63F7A","#5B6B2E","#C2621A","#3D4F9E","#7A3E3E","#4A7A2A"];
-const KEY="sim-ticket-cgie-v3";
-const BOXES=[["lon","Comites Londra",18],["man","Comites Manchester",18],["sco","Comites Scozia e NI",12],["ass","Associazioni",6]];
+{
+const COLORS=["#2E5E8C","#C0392B","#2F7D5B","#C77A12","#7B4FA6","#1F8C99"];
+const KEY="sim-cgie-facile-v1";
+const MAX_COOP=6, N_ASS=14;
+const RESULTS=[
+  ["lon","Comites Londra",[["MIE",5],["MI",5],["IPC",4],["MF",3],["NF",1]]],
+  ["man","Comites Manchester",[["MIE",10],["ACLI",5],["PU",3]]],
+  ["edi","Comites Edimburgo",[["INIS",5],["I",4],["MIE",3]]]
+];
 function defaults(){
-  const cands=["MIE 1","MIE 2","ACLIPD 1","ACLIPD 2","MovingForward","Mondoitaliano","Noi Fratelli","ItaliaNIS"].map((n,i)=>({id:"c"+i,name:n,color:COLORS[i]}));
-  return {
-    cands,
-    boxes:BOXES.map(([id,name,size])=>({id,name,size,slots:Array(size).fill(null)})),
-    tickets:[{id:"t1",members:[],supporters:[]},{id:"t2",members:[],supporters:[]}],
-    seq:10,
-    cost:1
-  };
+  const cands=COLORS.map((color,i)=>({id:"c"+(i+1),name:"Candidato "+(i+1),color}));
+  const boxes=RESULTS.map(([id,name,res])=>({id,name,kind:"comites",
+    seats:res.flatMap(([l,n])=>Array.from({length:n},()=>({label:l,cand:null})))}));
+  boxes.push({id:"ass",name:"Associazioni",kind:"ass",seats:Array.from({length:N_ASS},()=>({label:"",cand:null}))});
+  return {cands,boxes,tickets:[{id:"t1",members:[],supporters:[]},{id:"t2",members:[],supporters:[]}],seq:10,cost:1};
 }
-let state=load()||defaults();
-state.tickets.forEach(t=>{if(!t.supporters)t.supporters=[]});
-let selected=null;
-
 function load(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+let state=load()||defaults();
+state.tickets.forEach(t=>{if(!t.supporters)t.supporters=[]});
+if(state.cost==null) state.cost=1;
+let selected=null;
 const $=s=>document.querySelector(s);
 const cand=id=>state.cands.find(c=>c.id===id);
-const ticketOf=id=>state.tickets.find(t=>t.members.includes(id));
-const supportOf=id=>state.tickets.find(t=>(t.supporters||[]).includes(id));
-const placed=id=>ticketOf(id)||supportOf(id);
+const placed=id=>state.tickets.some(t=>t.members.includes(id)||t.supporters.includes(id));
 const fmt=n=>Math.round(n).toLocaleString("it-IT");
-const weight=id=>state.boxes.reduce((a,b)=>a+b.slots.filter(s=>s===id).length,0);
-const initials=n=>{
-  n=n.trim(); const w=n.split(/\s+/);
-  if(w.length>1) return (w[0][0]+w[1][0]).toUpperCase();
-  const caps=n.replace(/[^A-Z]/g,"");
-  if(caps.length>=2&&caps.length<n.length) return caps.slice(0,2);
-  return n.slice(0,2);
-};
-function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+const weight=id=>state.boxes.reduce((a,b)=>a+b.seats.filter(s=>s.cand===id).length,0);
+const abbr=n=>{n=n.trim();const w=n.split(/\s+/).filter(Boolean);return w.length>1?w.slice(0,3).map(x=>x[0]).join("").toUpperCase():n.slice(0,4)};
+const seatLabel=(b,s,i)=>s.coop?"Co":b.kind==="ass"?(s.label?abbr(s.label):"A"+(i+1)):s.label;
+const seatDesc=(b,s,i)=>s.coop?"cooptato":b.kind==="ass"?(s.label||"Associazione "+(i+1)):"consigliere "+s.label;
+const esc=s=>s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 
-/* ---------- calcolo ---------- */
 function allocate(ws){
-  // Ticket da 1: solo i voti propri. Ticket da 2: entrambi a+b.
-  // Ticket da 3: gli elettori del terzo danno la seconda preferenza ai due big (metà ciascuno);
-  // ciascun big "paga" k voti al terzo. Big = a+b+c/2-k, terzo = c+2k.
   const n=ws.length;
   if(n<=1) return ws.slice();
   if(n===2){const s=ws[0]+ws[1];return [s,s]}
-  const idx=ws.map((w,i)=>i).sort((x,y)=>ws[y]-ws[x]||x-y);
-  const [i1,i2,i3]=idx;
+  const [i1,i2,i3]=ws.map((w,i)=>i).sort((x,y)=>ws[y]-ws[x]||x-y);
   const a=ws[i1], b=ws[i2], c=ws[i3];
-  const k=Math.min(Math.max(0,Math.floor(Number(state.cost??1)||0)), Math.floor(c/2));
-  const toBig=c; // seconde preferenze degli elettori del terzo
+  const k=Math.min(Math.max(0,Math.floor(Number(state.cost)||0)),Math.floor(c/2));
   const out=[];
-  out[i1]=a+b+Math.ceil(toBig/2)-k;
-  out[i2]=a+b+Math.floor(toBig/2)-k;
+  out[i1]=a+b+Math.ceil(c/2)-k;
+  out[i2]=a+b+Math.floor(c/2)-k;
   out[i3]=c+2*k;
   return out;
 }
 function compute(){
-  const out=[]; let lost=0;
-  const done=new Set(); const gifts={};
+  const out=[]; let lost=0; const done=new Set(); const gifts={};
   state.tickets.forEach((t,ti)=>{
     const ms=t.members.map(cand).filter(Boolean);
     const sups=t.supporters.map(cand).filter(Boolean);
     const ws=ms.map(c=>weight(c.id));
     const fin=allocate(ws);
     if(ms.length===1) lost+=ws[0];
-    // regali: seconde preferenze dei sostenitori, divise in parti uguali tra i membri del ticket
     const G=sups.reduce((a,c)=>a+weight(c.id),0);
     const add=ms.map(()=>0);
     if(ms.length){
       const base=Math.floor(G/ms.length); let r=G-base*ms.length;
-      const ord=ms.map((c,i)=>i).sort((x,y)=>fin[y]-fin[x]||x-y);
-      ord.forEach(i=>{add[i]=base+(r>0?1:0); if(r>0)r--});
+      ms.map((c,i)=>i).sort((x,y)=>fin[y]-fin[x]||x-y).forEach(i=>{add[i]=base+(r>0?1:0); if(r>0)r--});
     } else lost+=G;
     gifts[t.id]=G;
     ms.forEach((c,i)=>{done.add(c.id);out.push({c,own:ws[i],fin:fin[i]+add[i],gift:add[i],ticket:ti+1,solo:ms.length===1})});
@@ -302,57 +265,97 @@ function compute(){
   return {rows:out,lost,gifts};
 }
 
-/* ---------- render ---------- */
 function chipEl(c){
   const w=weight(c.id);
   const d=document.createElement("div");
   d.className="chip"+(selected===c.id?" sel":"");
   d.style.setProperty("--c",c.color);
-  d.dataset.id=c.id; d.tabIndex=0;
-  d.setAttribute("role","button");
+  d.dataset.id=c.id; d.tabIndex=0; d.setAttribute("role","button");
   d.setAttribute("aria-label",c.name+", "+w+" elettori");
-  d.innerHTML=`<span class="n"></span><span class="v"></span>`;
+  d.innerHTML='<span class="n"></span><span class="v"></span>';
   d.querySelector(".n").textContent=c.name;
   d.querySelector(".v").textContent=fmt(w);
+  return d;
+}
+let assOpen=false;
+function seatEl(b,s,i){
+  const c=s.cand&&cand(s.cand);
+  const d=document.createElement("button"); d.type="button";
+  d.className="seat"+(c?" f":"")+(s.coop?" coop":""); d.dataset.box=b.id; d.dataset.i=i;
+  if(c) d.style.setProperty("--c",c.color);
+  d.textContent=seatLabel(b,s,i);
+  const t=b.name+", "+seatDesc(b,s,i)+": "+(c?"vota "+c.name:"libero");
+  d.title=t; d.setAttribute("aria-label",t);
   return d;
 }
 function renderBoxes(){
   const bw=$("#boxes"); bw.innerHTML="";
   state.boxes.forEach(b=>{
-    const el=document.createElement("div"); el.className="box";
-    const used=b.slots.filter(Boolean).length;
-    el.innerHTML=`<div class="bh"><strong></strong><span>${used}/${b.size}</span></div>`;
-    el.querySelector("strong").textContent=b.name;
+    const el=document.createElement("div"); el.className="box"+(b.kind==="ass"?" ass":"");
+    const used=b.seats.filter(s=>s.cand).length;
+    const nCoop=b.seats.filter(s=>s.coop).length;
+    const bh=document.createElement("div"); bh.className="bh";
+    bh.innerHTML='<strong></strong><span>'+used+'/'+b.seats.length+'</span>';
+    bh.querySelector("strong").textContent=b.name;
+    if(b.kind==="comites"){
+      const cc=document.createElement("div"); cc.className="coopctl";
+      cc.innerHTML='<button type="button" data-coopdel="'+b.id+'" aria-label="Togli un cooptato" '+(nCoop?'':'disabled')+'>−</button>'+
+        '<button type="button" data-coopadd="'+b.id+'" aria-label="Aggiungi un cooptato" '+(nCoop>=MAX_COOP?'disabled':'')+'>+</button>'+
+        '<span>cooptati '+nCoop+'/'+MAX_COOP+'</span>';
+      bh.appendChild(cc);
+    }
+    el.appendChild(bh);
     const g=document.createElement("div"); g.className="grid";
-    b.slots.forEach((s,i)=>{
-      const c=s&&cand(s);
-      const d=document.createElement("button"); d.type="button";
-      d.className="seat"+(c?" f":""); d.dataset.box=b.id; d.dataset.i=i;
-      if(c){d.style.setProperty("--c",c.color);d.textContent=initials(c.name)}
-      d.setAttribute("aria-label",`${b.name}, casella ${i+1}: ${c?c.name:"libera"}`);
-      g.appendChild(d);
-    });
+    b.seats.forEach((s,i)=>g.appendChild(seatEl(b,s,i)));
     el.appendChild(g);
-    const counts={}; b.slots.forEach(s=>{if(s)counts[s]=(counts[s]||0)+1});
-    const parts=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([id,n])=>`${escapeHtml(cand(id)?.name||"?")} <b>${n}</b>`);
-    if(used<b.size) parts.push(`libere <b>${b.size-used}</b>`);
+    const counts={}; b.seats.forEach(s=>{if(s.cand)counts[s.cand]=(counts[s.cand]||0)+1});
+    const parts=Object.entries(counts).sort((x,y)=>y[1]-x[1]).map(([id,n])=>esc(cand(id)?.name||"?")+" <b>"+n+"</b>");
+    if(used<b.seats.length) parts.push("libere <b>"+(b.seats.length-used)+"</b>");
     const bs=document.createElement("div"); bs.className="bs"; bs.innerHTML=parts.join(", ");
     el.appendChild(bs);
+    if(b.kind==="ass"){
+      const det=document.createElement("details"); det.className="names"; det.open=assOpen;
+      det.innerHTML='<summary>Dai un nome alle associazioni</summary><div class="names-grid"></div>';
+      const ng=det.querySelector(".names-grid");
+      b.seats.forEach((s,i)=>{
+        const l=document.createElement("label");
+        l.innerHTML='<span>A'+(i+1)+'</span><input maxlength="40" data-ass="'+i+'" placeholder="Associazione '+(i+1)+'">';
+        l.querySelector("input").value=s.label||"";
+        ng.appendChild(l);
+      });
+      det.addEventListener("toggle",()=>{assOpen=det.open});
+      el.appendChild(det);
+    }
     bw.appendChild(el);
   });
-  const br=$("#brush");
-  const c=selected&&cand(selected);
-  br.innerHTML=c?`Stai assegnando caselle a <span class="sw" style="--c:${c.color}"></span>. Tocca una casella sua per liberarla.`
-               :`Seleziona un candidato toccandolo, poi tocca o trascina sulle caselle per assegnargliele.`;
-  if(c) br.querySelector(".sw").textContent=c.name;
+  const cy=$("#cycle");
+  cy.innerHTML='Ordine dei colori: <i class="e"></i>'+state.cands.map(()=>' → <i></i>').join("")+' → <i class="e"></i>';
+  const tags=cy.querySelectorAll("i");
+  tags[0].title=tags[tags.length-1].title="vuoto";
+  state.cands.forEach((c,i)=>{tags[i+1].style.setProperty("--c",c.color);tags[i+1].title=c.name});
 }
-var render=function(){
+let clistBuilt=false;
+function renderCands(){
+  const cl=$("#clist");
+  if(!clistBuilt){
+    state.cands.forEach(c=>{
+      const r=document.createElement("label"); r.className="crow"; r.style.setProperty("--c",c.color);
+      r.innerHTML='<input maxlength="30" data-cid="'+c.id+'" aria-label="Nome candidato"><b data-w="'+c.id+'"></b>';
+      r.querySelector("input").value=c.name;
+      cl.appendChild(r);
+    });
+    clistBuilt=true;
+  }
+  state.cands.forEach(c=>{cl.querySelector('[data-w="'+c.id+'"]').textContent=weight(c.id)});
+}
+function render(){
+  $("#costEx").textContent="Esempio 10-8-4 → "+allocate([10,8,4]).join("-")+". Il costo massimo è metà dei voti del terzo.";
+  renderCands();
   const pool=$("#pool"); pool.innerHTML="";
   const free=state.cands.filter(c=>!placed(c.id));
   const maxV=Math.max(1,...state.cands.map(c=>weight(c.id)));
-  free.forEach(c=>{const el=chipEl(c);el.style.width=`calc(110px + ${Math.round(weight(c.id)/maxV*140)}px)`;pool.appendChild(el)});
-  if(!state.cands.length) pool.innerHTML=`<span class="empty">Aggiungi un candidato per iniziare.</span>`;
-  else if(!free.length) pool.innerHTML=`<span class="empty">Tutti i candidati sono in un ticket. Trascinali qui per toglierli.</span>`;
+  free.forEach(c=>{const el=chipEl(c);el.style.minWidth="calc(110px + "+Math.round(weight(c.id)/maxV*140)+"px)";pool.appendChild(el)});
+  if(!free.length) pool.innerHTML='<span class="empty">Tutti i candidati sono in un ticket. Trascinali qui per toglierli.</span>';
 
   renderBoxes();
   const {rows,lost,gifts}=compute();
@@ -363,7 +366,7 @@ var render=function(){
     const box=document.createElement("div"); box.className="ticket";
     const ms=t.members.map(cand).filter(Boolean);
     const W=ms.reduce((a,c)=>a+weight(c.id),0);
-    box.innerHTML=`<div class="th"><strong>Ticket ${ti+1}</strong><button class="x" type="button" aria-label="Elimina ticket ${ti+1}" data-del="${t.id}">×</button></div>`;
+    box.innerHTML='<div class="th"><strong>Ticket '+(ti+1)+'</strong><button class="x" type="button" aria-label="Elimina ticket '+(ti+1)+'" data-del="'+t.id+'">×</button></div>';
     const z=document.createElement("div"); z.className="zone"+(ms.length>=3?" full":""); z.dataset.zone=t.id;
     ms.forEach(c=>z.appendChild(chipEl(c)));
     for(let i=ms.length;i<3;i++){const s=document.createElement("div");s.className="slot";z.appendChild(s)}
@@ -374,106 +377,86 @@ var render=function(){
     const sz=document.createElement("div"); sz.className="zone sup"; sz.dataset.zone=t.id+":sup";
     const sups=t.supporters.map(cand).filter(Boolean);
     sups.forEach(c=>sz.appendChild(chipEl(c)));
-    if(!sups.length) sz.innerHTML=`<span class="empty">Trascina qui i candidati minori</span>`;
+    if(!sups.length) sz.innerHTML='<span class="empty">Trascina qui i candidati minori</span>';
     box.appendChild(sz);
     const f=document.createElement("div"); f.className="tf";
     if(ms.length===0) f.textContent="Vuoto";
-    else if(ms.length===1) f.innerHTML=`Da solo: la seconda preferenza dei suoi <b>${fmt(W)}</b> elettori va persa`;
-    else f.innerHTML=`<b>${fmt(W)}</b> elettori, <b>${fmt(2*W)}</b> preferenze: `+ms.map(c=>`${escapeHtml(c.name)} <b>${fmt(finById[c.id])}</b>`).join(", ");
-    if(gifts[t.id]>0) f.innerHTML+=ms.length?`<br>Regali dai sostenitori: <b>+${fmt(gifts[t.id])}</b>, divisi tra i membri`:`<br>Senza membri i <b>${fmt(gifts[t.id])}</b> regali vanno persi`;
+    else if(ms.length===1) f.innerHTML="Da solo: la seconda preferenza dei suoi <b>"+fmt(W)+"</b> elettori va persa";
+    else f.innerHTML="<b>"+fmt(W)+"</b> elettori, <b>"+fmt(2*W)+"</b> preferenze: "+ms.map(c=>esc(c.name)+" <b>"+fmt(finById[c.id])+"</b>").join(", ");
+    if(gifts[t.id]>0) f.innerHTML+=ms.length?"<br>Regali dai sostenitori: <b>+"+fmt(gifts[t.id])+"</b>, divisi tra i membri":"<br>Senza membri i <b>"+fmt(gifts[t.id])+"</b> regali vanno persi";
     box.appendChild(f);
     tw.appendChild(box);
   });
 
   const W=state.cands.reduce((a,c)=>a+weight(c.id),0);
-  const tot=state.boxes.reduce((a,b)=>a+b.size,0);
-  $("#tVoters").textContent=`${fmt(W)}/${tot}`;
+  const tot=state.boxes.reduce((a,b)=>a+b.seats.length,0);
+  $("#sub").textContent="Regno Unito: 3 seggi, "+tot+" elettori, due preferenze ciascuno";
+  $("#tVoters").textContent=fmt(W)+"/"+tot;
   $("#tPrefs").textContent=fmt(2*W-lost);
   $("#tLost").textContent=fmt(lost);
 
   const res=$("#results"); res.innerHTML="";
-  if(!rows.length){res.innerHTML=`<p class="hint" style="margin:0">Aggiungi almeno un candidato per vedere il risultato.</p>`;$("#note").textContent="";save();return}
   const top=Math.max(1,rows[0].fin);
-  const third=rows.length>=3?rows[2].fin:null;
-  const fourth=rows.length>=4?rows[3].fin:null;
-  const tieAtCut=third!==null&&fourth!==null&&third===fourth;
+  const third=rows[2].fin, fourth=rows[3].fin;
+  const tieAtCut=third===fourth;
   rows.forEach((r,i)=>{
     const row=document.createElement("div");
     let cls="row";
     if(tieAtCut&&r.fin===third) cls+=" tie";
     else if(i<3) cls+=" el";
-    if(i===2&&rows.length>3) cls+=" cut";
+    if(i===2) cls+=" cut";
     row.className=cls;
     row.style.setProperty("--c",r.c.color);
     const ownP=r.own/top*100, finP=r.fin/top*100;
-    const sub=r.sup?`sostiene il ticket ${r.ticket}`:r.ticket?(r.solo&&!r.gift?`ticket ${r.ticket}, da solo`:`ticket ${r.ticket}, +${fmt(r.fin-r.own)} ricevuti`+(r.gift?` (di cui ${fmt(r.gift)} ${r.gift===1?"regalato":"regalati"})`:"")):"da solo";
-    row.innerHTML=`<div class="pos">${i+1}</div><div class="nm"></div>
-      <div class="bar"><i class="own" style="width:${Math.min(ownP,finP)}%"></i>${r.fin>r.own?`<i class="rec" style="left:${ownP}%;width:${finP-ownP}%"></i>`:""}</div>
-      <div class="tot">${fmt(r.fin)}</div>`;
+    const sub=r.sup?"sostiene il ticket "+r.ticket:r.ticket?(r.solo&&!r.gift?"ticket "+r.ticket+", da solo":"ticket "+r.ticket+", +"+fmt(r.fin-r.own)+" ricevuti"+(r.gift?" (di cui "+fmt(r.gift)+(r.gift===1?" regalato)":" regalati)"):"")):"da solo";
+    row.innerHTML='<div class="pos">'+(i+1)+'</div><div class="nm"></div><div class="bar"><i class="own" style="width:'+Math.min(ownP,finP)+'%"></i>'+(r.fin>r.own?'<i class="rec" style="left:'+ownP+'%;width:'+(finP-ownP)+'%"></i>':'')+'</div><div class="tot">'+fmt(r.fin)+'</div>';
     const nm=row.querySelector(".nm"); nm.textContent=r.c.name;
     const em=document.createElement("em"); em.textContent=sub; nm.appendChild(em);
     res.appendChild(row);
   });
-  let note="";
-  if(tieAtCut){
-    const n=rows.filter(r=>r.fin===third).length;
-    note=`<b>Parità per l'ultimo seggio:</b> ${n} candidati a ${fmt(third)} voti. Serve un criterio di spareggio.`;
-  } else if(rows.length>3){
-    note=`Ultimo eletto con ${fmt(third)} voti, primo dei non eletti a ${fmt(fourth)}: scarto di ${fmt(third-fourth)}.`;
-  } else note=`Ci sono ${rows.length} candidati per 3 seggi: sono tutti eletti.`;
-  if(W<tot) note+=` Le ${tot-W} caselle libere non sono conteggiate.`;
+  let note=tieAtCut?"<b>Parità per l'ultimo seggio:</b> "+rows.filter(r=>r.fin===third).length+" candidati a "+fmt(third)+" voti. Serve un criterio di spareggio."
+    :"Ultimo eletto con "+fmt(third)+" voti, primo dei non eletti a "+fmt(fourth)+": scarto di "+fmt(third-fourth)+".";
+  if(W<tot) note+=" Le "+(tot-W)+" caselle libere non sono conteggiate.";
   $("#note").innerHTML=note;
   save();
 }
 
-/* ---------- azioni ---------- */
-function unplace(id){
-  state.tickets.forEach(t=>{t.members=t.members.filter(m=>m!==id);t.supporters=t.supporters.filter(m=>m!==id)});
-}
+function unplace(id){state.tickets.forEach(t=>{t.members=t.members.filter(m=>m!==id);t.supporters=t.supporters.filter(m=>m!==id)})}
 function moveTo(id,zone){
   if(zone==="pool"){unplace(id);return true}
   const sup=zone.endsWith(":sup");
   const t=state.tickets.find(t=>t.id===zone.replace(":sup",""));
   if(!t) return false;
-  if(sup){ if(t.supporters.includes(id)) return true; unplace(id); t.supporters.push(id); return true }
+  if(sup){if(!t.supporters.includes(id)){unplace(id);t.supporters.push(id)}return true}
   if(t.members.includes(id)) return true;
   if(t.members.length>=3) return false;
   unplace(id); t.members.push(id); return true;
 }
-function select(id){
-  selected=id;
-  const ed=$("#editor");
-  if(!id){ed.classList.remove("on");render();return}
-  const c=cand(id);
-  ed.classList.add("on"); ed.style.setProperty("--c",c.color);
-  ed.querySelector("[data-f=name]").value=c.name;
-  render();
-}
-
-$("#addForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const f=e.target, name=f.name.value.trim();
-  if(!name) return;
-  const id="c"+(state.seq++);
-  const used=new Set(state.cands.map(c=>c.color));
-  const color=COLORS.find(c=>!used.has(c))||COLORS[state.cands.length%COLORS.length];
-  state.cands.push({id,name,color});
-  f.reset(); select(id); f.name.focus();
-});
-$("#editor").addEventListener("input",e=>{
-  const c=cand(selected); if(!c) return;
-  if(e.target.dataset.f==="name"){c.name=e.target.value.trim()||c.name}
+function select(id){selected=id;render()}
+$("#clist").addEventListener("input",e=>{
+  const c=cand(e.target.dataset.cid); if(!c) return;
+  c.name=e.target.value.trim()||("Candidato "+c.id.slice(1));
   render();
 });
-$("#delBtn").onclick=()=>{
-  const id=selected; unplace(id);
-  state.boxes.forEach(b=>b.slots=b.slots.map(s=>s===id?null:s));
-  state.cands=state.cands.filter(c=>c.id!==id); select(null);
-};
-$("#closeEd").onclick=()=>select(null);
 $("#addTicket").onclick=()=>{state.tickets.push({id:"t"+(state.seq++),members:[],supporters:[]});render()};
 $("#resetBtn").onclick=()=>{state.tickets.forEach(t=>{t.members=[];t.supporters=[]});render()};
-$("#clearSeats").onclick=()=>{state.boxes.forEach(b=>b.slots=b.slots.map(()=>null));render()};
+$("#clearSeats").onclick=()=>{state.boxes.forEach(b=>b.seats.forEach(s=>s.cand=null));render()};
+$("#boxes").addEventListener("click",e=>{
+  const add=e.target.closest("[data-coopadd]"), del=e.target.closest("[data-coopdel]");
+  if(add){const b=state.boxes.find(b=>b.id===add.dataset.coopadd);
+    if(b.seats.filter(s=>s.coop).length<MAX_COOP){b.seats.push({label:"",coop:true,cand:null});render()}}
+  if(del){const b=state.boxes.find(b=>b.id===del.dataset.coopdel);
+    for(let i=b.seats.length-1;i>=0;i--) if(b.seats[i].coop){b.seats.splice(i,1);break}
+    render()}
+});
+$("#boxes").addEventListener("input",e=>{
+  const i=e.target.dataset.ass; if(i==null) return;
+  const b=state.boxes.find(b=>b.kind==="ass"); const s=b.seats[+i];
+  s.label=e.target.value.trim();
+  const el=document.querySelector('.seat[data-box="'+b.id+'"][data-i="'+i+'"]');
+  if(el){const n=seatEl(b,s,+i); el.textContent=n.textContent; el.title=n.title; el.setAttribute("aria-label",n.title)}
+  save();
+});
 $("#tickets").addEventListener("click",e=>{
   const d=e.target.closest("[data-del]"); if(!d) return;
   state.tickets=state.tickets.filter(t=>t.id!==d.dataset.del); render();
@@ -486,42 +469,42 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{
   const ch=e.target.closest&&e.target.closest(".chip");
   if(ch&&(e.key==="Enter"||e.key===" ")){e.preventDefault();select(selected===ch.dataset.id?null:ch.dataset.id)}
-  const st=e.target.closest&&e.target.closest(".seat");
-  if(st&&(e.key==="Enter"||e.key===" ")){e.preventDefault();paintStart(st);paint=null;render()}
 });
 
-/* ---------- pittura caselle ---------- */
-let paint=null;
-function setSeat(el,val){
-  const b=state.boxes.find(b=>b.id===el.dataset.box); const i=+el.dataset.i;
-  if(b.slots[i]===val) return;
-  b.slots[i]=val;
-  const c=val&&cand(val);
-  el.className="seat"+(c?" f":"");
-  if(c){el.style.setProperty("--c",c.color);el.textContent=initials(c.name)}else{el.textContent=""}
+function cycleSeat(el,dir){
+  const box=el.dataset.box, i=el.dataset.i;
+  const s=state.boxes.find(b=>b.id===box).seats[+i];
+  const ids=[null,...state.cands.map(c=>c.id)];
+  let k=ids.indexOf(s.cand); if(k<0) k=0;
+  s.cand=ids[(k+dir+ids.length)%ids.length];
+  render();
+  const nel=document.querySelector('.seat[data-box="'+box+'"][data-i="'+i+'"]'); if(nel) nel.focus({preventScroll:true});
 }
-function paintStart(el){
-  if(!selected){const br=$("#brush");br.animate?.([{opacity:.3},{opacity:1}],{duration:400});return}
-  const b=state.boxes.find(b=>b.id===el.dataset.box);
-  const val=b.slots[+el.dataset.i]===selected?null:selected;
-  paint={val}; setSeat(el,val);
-}
+let lpTimer=null, lpFired=false, lastPtr="mouse";
 document.addEventListener("pointerdown",e=>{
-  const st=e.target.closest(".seat");
-  if(st&&e.button<=0){e.preventDefault();paintStart(st);return}
+  lastPtr=e.pointerType;
+  const st=e.target.closest(".seat"); if(!st||e.pointerType==="mouse") return;
+  lpFired=false; clearTimeout(lpTimer);
+  lpTimer=setTimeout(()=>{lpFired=true;cycleSeat(st,-1)},550);
 });
-document.addEventListener("pointermove",e=>{
-  if(!paint) return;
-  const st=document.elementFromPoint(e.clientX,e.clientY)?.closest(".seat");
-  if(st) setSeat(st,paint.val);
+["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,()=>clearTimeout(lpTimer)));
+window.addEventListener("scroll",()=>clearTimeout(lpTimer),{passive:true});
+document.addEventListener("click",e=>{
+  const st=e.target.closest(".seat"); if(!st) return;
+  if(lpFired){lpFired=false;return}
+  cycleSeat(st,e.shiftKey?-1:1);
 });
-function endPaint(){ if(paint){paint=null;render()} }
+document.addEventListener("contextmenu",e=>{
+  const st=e.target.closest(".seat"); if(!st) return;
+  e.preventDefault();
+  if(lastPtr==="mouse") cycleSeat(st,-1);
+});
 
-/* ---------- drag dei candidati ---------- */
 let drag=null;
 document.addEventListener("pointerdown",e=>{
   const ch=e.target.closest(".chip"); if(!ch||e.button>0) return;
-  drag={id:ch.dataset.id,el:ch,x0:e.clientX,y0:e.clientY,ghost:null,over:null,dx:e.clientX-ch.getBoundingClientRect().left,dy:e.clientY-ch.getBoundingClientRect().top};
+  const r=ch.getBoundingClientRect();
+  drag={id:ch.dataset.id,el:ch,x0:e.clientX,y0:e.clientY,ghost:null,over:null,dx:e.clientX-r.left,dy:e.clientY-r.top};
 });
 document.addEventListener("pointermove",e=>{
   if(!drag) return;
@@ -534,9 +517,11 @@ document.addEventListener("pointermove",e=>{
   }
   drag.ghost.style.left=(e.clientX-drag.dx)+"px";
   drag.ghost.style.top=(e.clientY-drag.dy)+"px";
-  const z=document.elementFromPoint(e.clientX,e.clientY)?.closest(".zone");
+  const hit=document.elementFromPoint(e.clientX,e.clientY);
+  const z=hit?hit.closest(".zone"):null;
   if(drag.over&&drag.over!==z) drag.over.classList.remove("over");
-  if(z){z.classList.add("over")} drag.over=z;
+  if(z) z.classList.add("over");
+  drag.over=z;
 });
 function endDrag(cancel){
   if(!drag) return;
@@ -544,28 +529,20 @@ function endDrag(cancel){
   if(d.ghost){
     d.ghost.remove(); d.el.classList.remove("dragging");
     if(d.over) d.over.classList.remove("over");
-    if(!cancel&&d.over){
-      if(!moveTo(d.id,d.over.dataset.zone)){d.over.animate?.([{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"none"}],{duration:200})}
-    }
+    if(!cancel&&d.over) moveTo(d.id,d.over.dataset.zone);
     render();
   } else if(!cancel){
     select(selected===d.id?null:d.id);
   }
 }
-document.addEventListener("pointerup",()=>{endPaint();endDrag(false)});
-document.addEventListener("pointercancel",()=>{endPaint();endDrag(true)});
+document.addEventListener("pointerup",()=>endDrag(false));
+document.addEventListener("pointercancel",()=>endDrag(true));
 
 const costIn=$("#cost");
-if(state.cost==null) state.cost=1;
 costIn.value=state.cost;
 costIn.addEventListener("input",()=>{state.cost=Math.max(0,Math.floor(Number(costIn.value)||0));render()});
-const _render=render;
-render=function(){
-  const k=state.cost;
-  $("#costEx").textContent=`Esempio 10-8-4 → ${allocate([10,8,4]).join("-")}. Il costo massimo è metà dei voti del terzo.`;
-  _render();
-};
 render();
+}
 </script>
 </body>
 </html>
